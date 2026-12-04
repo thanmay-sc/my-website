@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beating Heart</title>
+    <link rel="stylesheet" href="thanu.css" />
+  </head>
+  <body>
+    <main class="scene">
+      <div class="glow" aria-hidden="true"></div>
+      <section class="heart-stage" aria-label="Heart animation">
+        <div class="heart-wrap">
+          <button class="heart-button" type="button" aria-label="Open the heart" aria-pressed="false">
+            <span class="heart" aria-hidden="true">
+              <svg viewBox="0 0 240 220" role="img">
+                <defs>
+                  <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ff7b9c" />
+                    <stop offset="0.48" stop-color="#ff416c" />
+                    <stop offset="1" stop-color="#b31545" />
+                  </linearGradient>
+                  <radialGradient id="heartShine" cx="32%" cy="24%" r="70%">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0.7" />
+                    <stop offset="0.28" stop-color="#fff" stop-opacity="0.12" />
+                    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                  </radialGradient>
+                  <clipPath id="leftHalf">
+                    <rect x="0" y="0" width="120" height="220" />
+                  </clipPath>
+                  <clipPath id="rightHalf">
+                    <rect x="120" y="0" width="120" height="220" />
+                  </clipPath>
+                </defs>
+                <g class="heart-half heart-half-left" clip-path="url(#leftHalf)">
+                  <path class="heart-fill" d="M120 198C98 179 25 131 25 72C25 35 51 15 82 15C101 15 112 26 120 41C128 26 139 15 158 15C189 15 215 35 215 72C215 131 142 179 120 198Z" fill="url(#heartGradient)" />
+                  <path d="M120 198C98 179 25 131 25 72C25 35 51 15 82 15C101 15 112 26 120 41C128 26 139 15 158 15C189 15 215 35 215 72C215 131 142 179 120 198Z" fill="url(#heartShine)" />
+                  <path class="heart-line" d="M52 66C52 42 68 31 84 31" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.38" />
+                </g>
+                <g class="heart-half heart-half-right" clip-path="url(#rightHalf)">
+                  <path class="heart-fill" d="M120 198C98 179 25 131 25 72C25 35 51 15 82 15C101 15 112 26 120 41C128 26 139 15 158 15C189 15 215 35 215 72C215 131 142 179 120 198Z" fill="url(#heartGradient)" />
+                  <path d="M120 198C98 179 25 131 25 72C25 35 51 15 82 15C101 15 112 26 120 41C128 26 139 15 158 15C189 15 215 35 215 72C215 131 142 179 120 198Z" fill="url(#heartShine)" />
+                </g>
+              </svg>
+            </span>
+          </button>
+          <button class="kiss-emoji" type="button" aria-label="Play the love game" hidden>😘</button>
+        </div>
+        <p class="hint">Tap my heart</p>
+      </section>
+      <section class="game-card" aria-labelledby="game-title" hidden>
+        <p class="game-sparkle" aria-hidden="true">💌</p>
+        <h1 id="game-title">Do you love me?</h1>
+        <div class="game-question">
+          <div class="game-choices">
+            <button class="yes-button" type="button">Yess, I dooo!</button>
+            <button class="no-button" type="button">Noo</button>
+          </div>
+          <p class="game-feedback" aria-live="polite"></p>
+        </div>
+        <div class="game-success" aria-live="polite" hidden>
+          <p>Yay! I knew it! 😘💖</p>
+          <button class="play-again-button" type="button">Play again</button>
+        </div>
+      </section>
+      <div class="particles" aria-hidden="true"></div>
+    </main>
+    <script src="thanu.js"></script>
+  </body>
+</html>

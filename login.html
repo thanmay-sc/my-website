@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login Page</title>
+    <link rel="stylesheet" href="thanu.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Welcome Back! ❤️</h1>
+
+        <p>Please Login to Continue</p>
+
+        <form onsubmit="loginUser(event)">
+
+            <input
+                type="text"
+                placeholder="Enter Username"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Enter Email"
+                required
+            >
+
+            <input
+                type="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="result"></p>
+
+        <a href="index.html">Back to Home</a>
+
+    </div>
+
+    <script>
+        function loginUser(event) {
+            event.preventDefault();
+
+            document.getElementById("result").innerHTML =
+                "Login form submitted successfully! ❤️";
+        }
+    </script>
+
+</body>
+</html>
